@@ -14,6 +14,14 @@ namespace ConsoleApp4
         public List<int> jegyek { get; set; }
     }
 
+    class Munkavallalok
+    {
+        public string nev { get; set; }
+        public int fizetes { get; set; }
+        public bool jogositvany { get; set; }
+        public string munkarend { get; set; }
+    }
+
     internal class Program
     {
 
@@ -48,6 +56,12 @@ namespace ConsoleApp4
             {
                 Console.WriteLine("Ilyen nevű diák nincsen");
             }
+
+            //harmadik feladat
+            Fajl = File.ReadAllText("munkavallalok.json", System.Text.Encoding.Latin1);
+            Console.WriteLine(Fajl);
+            List<Munkavallalok> munkavallalok = JsonSerializer.Deserialize<List<Munkavallalok>>(Fajl);
+            Console.WriteLine("");
 
 
         }
