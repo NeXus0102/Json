@@ -8,6 +8,12 @@ namespace ConsoleApp4
         public List<int> korok { get; set; }
     }
 
+    class Diak
+    {
+        public string nev { get; set; }
+        public List<int> jegyek { get; set; }
+    }
+
     internal class Program
     {
 
@@ -16,14 +22,33 @@ namespace ConsoleApp4
             string Fajl = File.ReadAllText("adatok.json", System.Text.Encoding.Latin1);
             Console.WriteLine(Fajl);
             Adat adat = JsonSerializer.Deserialize<Adat>(Fajl);
-            foreach (var nev in adat.nevek)
+            foreach (var neve in adat.nevek)
             {
-                Console.WriteLine(nev);
+                Console.WriteLine(neve);
             }
             //első életkor kiírása
             Console.WriteLine($"{adat.nevek[0]} életkora: {adat.korok[0]}");
 
             //masodik feladat
+            Fajl = File.ReadAllText("diakok.json", System.Text.Encoding.Latin1);
+            Console.WriteLine(Fajl);
+            List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(Fajl);
+            Console.WriteLine("Keresett név: ");
+            String nev = Console.ReadLine();
+            bool megvan = false;
+            foreach (var diak in diakok)
+            {
+                if (diak.nev == nev)
+                {
+                    Console.WriteLine($"Átlaga:" + diak.jegyek.Average());
+                    megvan = true;
+                }
+            }
+            if(megvan == false)
+            {
+                Console.WriteLine("Ilyen nevű diák nincsen");
+            }
+
 
         }
     }
