@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.Text.Encodings.Web;
+using System.Text.Json;
 
 namespace ConsoleApp4
 {
@@ -27,18 +28,16 @@ namespace ConsoleApp4
 
         static void Main(string[] args)
         {
-            string Fajl = File.ReadAllText("adatok.json", System.Text.Encoding.Latin1);
+            string Fajl = File.ReadAllText("adatok.json", System.Text.Encoding.UTF8);
             Console.WriteLine(Fajl);
             Adat adat = JsonSerializer.Deserialize<Adat>(Fajl);
             foreach (var neve in adat.nevek)
             {
                 Console.WriteLine(neve);
             }
-            //első életkor kiírása
             Console.WriteLine($"{adat.nevek[0]} életkora: {adat.korok[0]}");
 
-            //masodik feladat
-            Fajl = File.ReadAllText("diakok.json", System.Text.Encoding.Latin1);
+            Fajl = File.ReadAllText("diakok.json", System.Text.Encoding.UTF8);
             Console.WriteLine(Fajl);
             List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(Fajl);
             Console.WriteLine("Keresett név: ");
@@ -57,11 +56,39 @@ namespace ConsoleApp4
                 Console.WriteLine("Ilyen nevű diák nincsen");
             }
 
-            //harmadik feladat
-            Fajl = File.ReadAllText("munkavallalok.json", System.Text.Encoding.Latin1);
-            Console.WriteLine(Fajl);
-            List<Munkavallalok> munkavallalok = JsonSerializer.Deserialize<List<Munkavallalok>>(Fajl);
-            Console.WriteLine("");
+            string munkavallalokFajl = File.ReadAllText("Munkavallalok.json", System.Text.Encoding.UTF8);
+            List<Munkavallalok> munkavallalok = JsonSerializer.Deserialize<List<Munkavallalok>>(munkavallalokFajl);
+
+            Console.WriteLine("\nÚj munkavállaló:");
+            Console.Write("Név: ");
+            string name = Console.ReadLine();
+            Console.Write("Fizetés: ");
+            int fizetes = int.Parse(Console.ReadLine());
+            Console.Write("Jogosítvány (true/false): ");
+            bool jogositvany = bool.Parse(Console.ReadLine());
+            Console.Write("Munkarend: ");
+            string munkarend = Console.ReadLine();
+
+            Munkavallalok uj = new Munkavallalok
+            {
+                nev = name,
+                fizetes = fizetes,
+                jogositvany = jogositvany,
+                munkarend = munkarend
+            };
+            munkavallalok.Add(uj);
+
+            Console.WriteLine("\nJogosítványosok:");
+            foreach (var m in munkavallalok)
+            {
+                if (m.jogositvany == true)
+                {
+                    Console.WriteLine($"{m.nev} - {m.fizetes} - {m.munkarend}");
+                }
+            }
+
+            string json = JsonSerializer.Serialize(munkavallalok, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping});
+            File.WriteAllText("munkavallalok.json", json, System.Text.Encoding.UTF8);
 
 
         }
